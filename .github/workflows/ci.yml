@@ -55,29 +55,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/build-inputs
-      - name: Generate the Xcode project
-        working-directory: iosApp
-        run: |
-          xcodebuild -version
-          xcrun --sdk iphoneos --show-sdk-version
-          command -v xcodegen >/dev/null || brew install xcodegen
-          xcodegen generate
-      - name: Build and verify the unsigned iOS application
-        run: |
-          xcodebuild -project iosApp/AlFalah.xcodeproj -scheme AlFalah -configuration Release \
-            -derivedDataPath "$RUNNER_TEMP/alfalah-ios" \
-            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
-          app="$RUNNER_TEMP/alfalah-ios/Build/Products/Release-iphoneos/AlFalah.app"
-          bash .github/scripts/verify-ios-app.sh "$app"
-
-          package="$RUNNER_TEMP/alfalah-ios/ipa"
-          ipa="$package/Al-Falah-unsigned.ipa"
-          mkdir -p "$package/Payload"
-          /usr/bin/ditto "$app" "$package/Payload/AlFalah.app"
-          /usr/bin/ditto -c -k --keepParent "$package/Payload" "$ipa"
-          /usr/bin/unzip -tq "$ipa"
+      - name: Build and verify the unsigned iOS IPA
+        run: bash .github/scripts/build-unsigned-ios.sh "$RUNNER_TEMP/Al-Falah-unsigned.ipa"
       - uses: actions/upload-artifact@v4
         with:
           name: unsigned-ipa
-          path: ${{ runner.temp }}/alfalah-ios/ipa/Al-Falah-unsigned.ipa
+          path: ${{ runner.temp }}/Al-Falah-unsigned.ipa
           if-no-files-found: error

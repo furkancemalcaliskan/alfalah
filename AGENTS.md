@@ -9,9 +9,9 @@
 
 ## Release preparation
 
-1. Check the active milestone and verify that the Android and iOS versions and build numbers match. Apply the [branch and tag rulesets](.github/rulesets/) once the initial branches exist. Provision Android production signing and the iOS app and widget App Store profiles through the secrets used by the [release workflow](.github/workflows/release.yml).
+1. Check the active milestone and verify that the Android and iOS versions and build numbers match. Apply the [branch and tag rulesets](.github/rulesets/) once the initial branches exist. Provision Android production signing through the secrets used by the [release workflow](.github/workflows/release.yml).
 2. Promote `develop` to `main` with a merge-commit PR after passing CI and maintainer acceptance or waiver. After publication is authorized, push a signed annotated `vMAJOR.MINOR.PATCH` tag on the promoted commit.
-3. Review the single release draft with the signed APK, App Store IPA, R8 mapping, and SHA-256 checksums. Confirm the signed APK matches an unsigned rebuild and check the IPA’s App Store export before publishing the draft.
+3. Review the single release draft with the signed APK, unsigned IPA, R8 mapping, and SHA-256 checksums. Confirm the signed APK matches an unsigned rebuild and verify the app and widget in the IPA before publishing the draft.
 
 For Android reproducibility, use clean Linux checkouts of the same tag, the same JDK 25 build, SDK Platform 36, Build Tools 36.0.0, and the Gradle wrapper. Keep the Android signing variables unset.
 
