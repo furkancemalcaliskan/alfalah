@@ -58,7 +58,7 @@ jobs:
           if-no-files-found: error
 
   ios:
-    name: Export signed IPA
+    name: Build unsigned IPA
     needs: validate
     runs-on: macos-15
     env:
@@ -69,21 +69,11 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/build-inputs
-      - name: Install XcodeGen
-        run: |
-          xcodebuild -version
-          xcrun --sdk iphoneos --show-sdk-version
-          command -v xcodegen >/dev/null || brew install xcodegen
-      - name: Archive, sign, and verify the iOS application and widget
+      - name: Build and verify the unsigned iOS IPA
         env:
-          ALFALAH_IOS_CERTIFICATE_BASE64: ${{ secrets.ALFALAH_IOS_CERTIFICATE_BASE64 }}
-          ALFALAH_IOS_CERTIFICATE_PASSWORD: ${{ secrets.ALFALAH_IOS_CERTIFICATE_PASSWORD }}
-          ALFALAH_IOS_APP_PROFILE_BASE64: ${{ secrets.ALFALAH_IOS_APP_PROFILE_BASE64 }}
-          ALFALAH_IOS_WIDGET_PROFILE_BASE64: ${{ secrets.ALFALAH_IOS_WIDGET_PROFILE_BASE64 }}
-          ALFALAH_IOS_TEAM_ID: ${{ secrets.ALFALAH_IOS_TEAM_ID }}
           RELEASE_VERSION: ${{ needs.validate.outputs.version }}
           RELEASE_BUILD: ${{ needs.validate.outputs.build }}
-        run: bash .github/scripts/release-ios.sh
+        run: bash .github/scripts/build-unsigned-ios.sh "build/release-assets/Al-Falah-v$RELEASE_VERSION-unsigned.ipa"
       - uses: actions/upload-artifact@v4
         with:
           name: ios-release
@@ -110,7 +100,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          assets=("Al-Falah-$GITHUB_REF_NAME.apk" "Al-Falah-$GITHUB_REF_NAME.ipa" mapping.txt.gz)
+          assets=("Al-Falah-$GITHUB_REF_NAME.apk" "Al-Falah-$GITHUB_REF_NAME-unsigned.ipa" mapping.txt.gz)
           for asset in "${assets[@]}"; do
             if [[ ! -s "$asset" ]]; then
               echo "::error::Missing release asset $asset."

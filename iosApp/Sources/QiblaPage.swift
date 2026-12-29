@@ -1,4 +1,5 @@
 import AlFalah
+import CoreGraphics
 import CoreLocation
 import SwiftUI
 
@@ -110,8 +111,9 @@ struct QiblaPage: View {
             context.fill(border, with: .color(colors.surfaceContainer))
             context.stroke(border, with: .color(.secondary.opacity(0.4)), lineWidth: 1)
             func point(_ angle: Double, _ distance: CGFloat) -> CGPoint {
-                let radians = angle * .pi / 180
-                return CGPoint(x: center.x + sin(radians) * distance, y: center.y - cos(radians) * distance)
+                let radians = CGFloat(angle) * .pi / 180
+                return CGPoint(x: center.x + CoreGraphics.sin(radians) * distance,
+                               y: center.y - CoreGraphics.cos(radians) * distance)
             }
             for tick in 0..<72 {
                 let angle = Double(tick * 5) - heading
@@ -125,10 +127,12 @@ struct QiblaPage: View {
                 let label = Text(text.get(key: key)).font(.headline)
                 context.draw(label, at: point(Double(index * 90) - heading, radius * 0.71))
             }
-            let radians = relative * .pi / 180
+            let radians = CGFloat(relative) * .pi / 180
+            let sine = CoreGraphics.sin(radians)
+            let cosine = CoreGraphics.cos(radians)
             func rotated(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-                CGPoint(x: center.x + x * cos(radians) - y * sin(radians),
-                        y: center.y + x * sin(radians) + y * cos(radians))
+                CGPoint(x: center.x + x * cosine - y * sine,
+                        y: center.y + x * sine + y * cosine)
             }
             var pointer = Path()
             pointer.move(to: rotated(0, -radius * 0.61))
