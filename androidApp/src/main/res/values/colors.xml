@@ -1,0 +1,6 @@
+<resources>
+    <color name="launch_background">#FCF7EF</color>
+    <color name="launch_ink">#712437</color>
+    <color name="launch_navigation_background">#3C1521</color>
+    <bool name="launch_light_bars">true</bool>
+</resources>

@@ -1,0 +1,1 @@
+Initial release with daily and monthly prayer times, a Qibla compass, prayer reminders, widgets, and manual minute adjustments.

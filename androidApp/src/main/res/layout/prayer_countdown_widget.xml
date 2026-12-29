@@ -1,0 +1,65 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@id/widget_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/countdown_widget_background" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="4dp">
+
+        <ImageView
+            android:id="@+id/countdown_widget_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scaleType="centerInside" />
+
+        <!-- Keep the normal line height and let the clock shrink on shorter launcher grids. -->
+        <Chronometer
+            android:id="@+id/countdown_widget_clock"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="7dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="56sp"
+            android:autoSizeMinTextSize="24sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:countDown="true"
+            android:fontFamily="google-sans"
+            android:textStyle="bold"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            tools:ignore="InefficientWeight" />
+
+        <ImageView
+            android:id="@+id/countdown_widget_prayer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:scaleType="centerInside" />
+
+        <ImageView
+            android:id="@+id/countdown_widget_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:scaleType="centerInside" />
+
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,80 @@
+name: AlFalah
+options:
+  bundleIdPrefix: com.alfalah
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  AlFalah:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - WidgetData.swift
+      - FalahColors.swift
+      - Assets.xcassets
+      - LaunchScreen.storyboard
+      - path: ../androidApp/src/main/assets/prayer-locations.dat
+        buildPhase: resources
+      - path: ../third_party/location/GeoNames.txt
+        buildPhase: resources
+      - path: ../third_party/Adhan-LICENSE.txt
+        buildPhase: resources
+    dependencies:
+      - target: AlFalahWidget
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alfalah.ios
+        PRODUCT_MODULE_NAME: AlFalahIOS
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: AlFalah.entitlements
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework AlFalah"
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+        Release:
+          PROVISIONING_PROFILE_SPECIFIER: "$(ALFALAH_APP_PROFILE)"
+    preBuildScripts:
+      - name: Build Kotlin framework
+        shell: /bin/bash
+        script: |
+          if [ "$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED" = YES ]; then exit 0; fi
+          cd "$SRCROOT/.."
+          bash ./gradlew -PalfalahPlatform=ios :shared:embedAndSignAppleFrameworkForXcode
+        basedOnDependencyAnalysis: false
+  AlFalahWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - WidgetData.swift
+      - FalahColors.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alfalah.ios.widget
+        INFOPLIST_FILE: Widget/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: AlFalah.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+      configs:
+        Release:
+          PROVISIONING_PROFILE_SPECIFIER: "$(ALFALAH_WIDGET_PROFILE)"
+schemes:
+  AlFalah:
+    build:
+      targets:
+        AlFalah: all
+    run:
+      config: Debug
+    archive:
+      config: Release

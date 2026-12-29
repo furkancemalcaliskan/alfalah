@@ -1,0 +1,108 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/timetable_times"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+    <LinearLayout
+        android:id="@+id/timetable_fajr_cell"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <ImageView
+            android:id="@+id/timetable_fajr_label"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+        <ImageView
+            android:id="@+id/timetable_fajr_value"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/timetable_sunrise_cell"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <ImageView
+            android:id="@+id/timetable_sunrise_label"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+        <ImageView
+            android:id="@+id/timetable_sunrise_value"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/timetable_dhuhr_cell"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <ImageView
+            android:id="@+id/timetable_dhuhr_label"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+        <ImageView
+            android:id="@+id/timetable_dhuhr_value"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/timetable_asr_cell"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <ImageView
+            android:id="@+id/timetable_asr_label"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+        <ImageView
+            android:id="@+id/timetable_asr_value"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/timetable_maghrib_cell"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <ImageView
+            android:id="@+id/timetable_maghrib_label"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+        <ImageView
+            android:id="@+id/timetable_maghrib_value"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/timetable_isha_cell"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <ImageView
+            android:id="@+id/timetable_isha_label"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+        <ImageView
+            android:id="@+id/timetable_isha_value"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:scaleType="centerInside" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,3 @@
+Al-Falah, bulunduğun konuma göre namaz vakitlerini hesaplar ve günlük veya aylık olarak gösterir. Sonraki namaza kalan süreyi takip et, kıble yönünü bul ve widget’lardan vakitlere göz at.
+
+Konumunu elle seçebilir veya cihaz konumunu kullanabilirsin. Hesaplama yöntemini seçip her vakti yerel takvime göre dakika bazında düzeltebilir, namaz bildirimlerini ve bildirim sesini ayarlayabilirsin.

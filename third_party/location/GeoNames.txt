@@ -1,0 +1,16 @@
+GeoNames geographical names database
+Source: https://www.geonames.org/
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Al-Falah's offline catalog selects populated places from cities15000.zip and
+Turkey's provinces (ADM1), province seats (PPLA/PPLC), and districts (ADM2)
+from TR.zip. First-level region names for other countries come from
+admin1CodesASCII.txt. Records were filtered, reformatted and compressed.
+Turkish province coordinates use the populated province seat when available.
+These are representative positions, not administrative boundary polygons.
+
+Upstream files from https://download.geonames.org/export/dump/
+cities15000.zip SHA-256 6c43e3d549b3a91ade2b244a915c6c5d8bd86dff05a5479811ec40e480b7544e
+TR.zip SHA-256 a8613adb364e910e2f1201f2f4e18d90f383cf13a9578020372b468e68bba840
+admin1CodesASCII.txt SHA-256 f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813

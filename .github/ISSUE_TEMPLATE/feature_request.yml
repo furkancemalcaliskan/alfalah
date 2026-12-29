@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest an improvement to Al-Falah
+labels: [enhancement]
+body:
+  - type: textarea
+    id: feature
+    attributes:
+      label: Describe the improvement
+      description: Explain the use case and the desired behavior.
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for a matching request.
+          required: true

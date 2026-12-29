@@ -1,0 +1,132 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Verify release tag
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.verify.outputs.version }}
+      build: ${{ steps.verify.outputs.build }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the signed tag, commit, and versions
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/verify-release.sh
+
+  android:
+    name: Build signed APK
+    needs: validate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-inputs
+      - uses: android-actions/setup-android@v4
+      - name: Install the Android build SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Build and verify the production APK
+        env:
+          ALFALAH_KEYSTORE_BASE64: ${{ secrets.ALFALAH_KEYSTORE_BASE64 }}
+          ALFALAH_KEYSTORE_PASSWORD: ${{ secrets.ALFALAH_KEYSTORE_PASSWORD }}
+          ALFALAH_KEY_ALIAS: ${{ secrets.ALFALAH_KEY_ALIAS }}
+          ALFALAH_KEY_PASSWORD: ${{ secrets.ALFALAH_KEY_PASSWORD }}
+          RELEASE_VERSION: ${{ needs.validate.outputs.version }}
+          RELEASE_BUILD: ${{ needs.validate.outputs.build }}
+        run: bash .github/scripts/release-android.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release
+          path: build/release-assets/
+          if-no-files-found: error
+
+  ios:
+    name: Export signed IPA
+    needs: validate
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-inputs
+      - name: Install XcodeGen
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          command -v xcodegen >/dev/null || brew install xcodegen
+      - name: Archive, sign, and verify the iOS application and widget
+        env:
+          ALFALAH_IOS_CERTIFICATE_BASE64: ${{ secrets.ALFALAH_IOS_CERTIFICATE_BASE64 }}
+          ALFALAH_IOS_CERTIFICATE_PASSWORD: ${{ secrets.ALFALAH_IOS_CERTIFICATE_PASSWORD }}
+          ALFALAH_IOS_APP_PROFILE_BASE64: ${{ secrets.ALFALAH_IOS_APP_PROFILE_BASE64 }}
+          ALFALAH_IOS_WIDGET_PROFILE_BASE64: ${{ secrets.ALFALAH_IOS_WIDGET_PROFILE_BASE64 }}
+          ALFALAH_IOS_TEAM_ID: ${{ secrets.ALFALAH_IOS_TEAM_ID }}
+          RELEASE_VERSION: ${{ needs.validate.outputs.version }}
+          RELEASE_BUILD: ${{ needs.validate.outputs.build }}
+        run: bash .github/scripts/release-ios.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-release
+          path: build/release-assets/
+          if-no-files-found: error
+
+  draft:
+    name: Create draft release
+    needs: [validate, android, ios]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-release
+          path: release-assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: ios-release
+          path: release-assets
+      - name: Create or update the draft
+        working-directory: release-assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          assets=("Al-Falah-$GITHUB_REF_NAME.apk" "Al-Falah-$GITHUB_REF_NAME.ipa" mapping.txt.gz)
+          for asset in "${assets[@]}"; do
+            if [[ ! -s "$asset" ]]; then
+              echo "::error::Missing release asset $asset."
+              exit 1
+            fi
+          done
+          sha256sum "${assets[@]}" > SHA256SUMS.txt
+          assets+=(SHA256SUMS.txt)
+
+          if is_draft=$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft); then
+            if [[ "$is_draft" != true ]]; then
+              echo "::error::The release is already published."
+              exit 1
+            fi
+            gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" "${assets[@]}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+              --title "$GITHUB_REF_NAME" --generate-notes "${assets[@]}"
+          fi

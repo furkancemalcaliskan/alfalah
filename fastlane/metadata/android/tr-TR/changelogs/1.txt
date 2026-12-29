@@ -1,0 +1,1 @@
+İlk sürüm. Günlük ve aylık namaz vakitleri, kıble pusulası, namaz bildirimleri, widget’lar ve manuel vakit düzeltmeleri.

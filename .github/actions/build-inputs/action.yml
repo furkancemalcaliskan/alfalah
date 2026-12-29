@@ -1,0 +1,13 @@
+name: Al-Falah build inputs
+description: Configure Java and cache Gradle dependencies
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: "25"
+        cache: gradle
+        cache-dependency-path: |
+          **/*.gradle.kts
+          gradle/wrapper/gradle-wrapper.properties

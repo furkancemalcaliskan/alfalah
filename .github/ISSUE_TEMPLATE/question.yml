@@ -1,0 +1,11 @@
+name: Question
+description: Ask a question about Al-Falah
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Include what you have already tried or read.
+    validations:
+      required: true

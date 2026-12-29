@@ -1,0 +1,3 @@
+Al-Falah calculates local prayer times and shows them in daily and monthly views. Follow the countdown to the next prayer, check the Qibla compass, and see prayer times at a glance with widgets.
+
+Choose your location manually or use your device’s location. Select a calculation method and fine-tune individual times to match a local timetable. Set reminders for each prayer and choose a notification sound.
